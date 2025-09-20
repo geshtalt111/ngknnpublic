@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Общежитие колледжа</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #ffffff 0%, #b5afbb 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #34495e, #2e5a43);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        /* Навигация */
+        nav {
+            background: #34495e;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0.5rem 1rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: #2c3e50;
+        }
+        
+        nav a:hover {
+            background: #2e5a43;
+            border-color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Основное содержание */
+        main {
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #2e5a43;
+        }
+        
+        section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            display: inline-block;
+            border-bottom: 3px solid #2e5a43;
+        }
+        
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 150%;
+            height: 300px;
+            object-fit:fill;
+            transition: transform 0.2s ease-in-out;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.8);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2e5a43;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.2s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #2e5a43;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Карточки */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        /* FAQ */
+        .faq-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #2e5a43;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Подвал */
+        footer {
+            background: linear-gradient(135deg, #2e5a43, #34495e);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-section h3 {
+            border-bottom: 2px solid #2e5a43;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                margin: 0.3rem;
+                width: 200px;
+                text-align: center;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        /* Утилиты */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .badge {
+            background: red;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка сайта -->
+        <header>
+            <h1> Общежитие колледжа "Нижегородский Губернский Колледж"</h1>
+            <p>Ваш дом вдали от дома</p>
+        </header>
+
+        <!-- Навигация -->
+        <nav>
+            <a href="#about">О общежитии</a>
+            <a href="#gallery">Фотогалерея</a>
+            <a href="#rules">Правила</a>
+            <a href="#services">Услуги</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+
+        <!-- Основное содержание -->
+        <main>
+            <section id="about">
+                <h2>О нашем общежитии</h2>
+                <p>Современное четырехэтажное общежитие на 200 мест, построенное в 2020 году. 
+                   Каждый блок включает 2 комнаты на 2-3 человека, санузел и душевую.</p>
+                
+                <div class="cards">
+                    <div class="card">
+                        <h3> Комнаты</h3>
+                        <p>Мебель: кровать, шкаф, письменный стол</p>
+                        <p>Wi-Fi в каждой комнате</p>
+                    </div>
+                    <div class="card">
+                        <h3> Инфраструктура</h3>
+                        <p>Спортивная площадка</p>
+                        <p>Читальный зал и прачечная</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery">
+                <h2>Фотогалерея</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/get-altay/9828935/2a000001889525b8c4c4c65459d8a703b0b7/XXXL">
+                        <div class="gallery-caption">Вид снаружи</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x300/2c3e50/ffffff?text=Столовая" alt="Столовая">
+                        <div class="gallery-caption">Общая столовая</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x300/e74c3c/ffffff?text=Спортзал" alt="Спортзал">
+                        <div class="gallery-caption">Спортивный зал</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/400x300/27ae60/ffffff?text=Библиотека" alt="Библиотека">
+                        <div class="gallery-caption">Читальный зал</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rules">
+                <h2>Правила проживания <span class="badge">Важно!</span></h2>
+                
+                <table>
+                    <tr>
+                        <th>Правило</th>
+                        <th>Время</th>
+                        <th>Ответственный</th>
+                    </tr>
+                    <tr>
+                        <td>Тишина</td>
+                        <td>23:00-7:00</td>
+                        <td>Воспитатель</td>
+                    </tr>
+                    <tr>
+                        <td>Уборка комнат</td>
+                        <td>Ежедневно во второй половине дня</td>
+                        <td>Староста этажа</td>
+                    </tr>
+                    <tr>
+                        <td>Гости</td>
+                        <td>До 22:00</td>
+                        <td>Администратор</td>
+                    </tr>
+                    <tr>
+                        <td>Стирка</td>
+                        <td>Ежедневно 8:00-21:00</td>
+                        <td>Дежурный</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="services">
+                <h2>Услуги и цены</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3> Проживание</h3>
+                        <p><strong>850 руб./месяц (Оплата за пол года)</strong></p>
+                        <p>Включает: коммунальные услуги, охрану</p>
+                    </div>
+                    <div class="card">
+                        <h3> Прачечная</h3>
+                        <p><strong>Бесплатно</strong></p>
+                        <p>По мере заполнения очереди</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq">
+                <h2>Частые вопросы</h2>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Как заселиться в общежитие?</div>
+                    <p>Принести документы из деканата, паспорт, фото 3x4. Заселение по будням с 9:00 до 18:00.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Можно ли с животными?</div>
+                    <p>К сожалению, содержание животных в общежитии запрещено.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Есть ли парковка?</div>
+                    <p>Да, у территории общежития есть места, подходящие для парковки автомобиля.</p>
+                </div>
+            </section>
+
+            <section id="contacts">
+                <h2>Контакты</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h3>📞 Телефоны</h3>
+                        <p>Администратор: <strong>+7 (000) 123-45-67</strong></p>
+                        <p>Дежурный: <strong>+7 (001) 123-45-68</strong></p>
+                    </div>
+                    <div class="card">
+                        <h3>🏠 Адрес</h3>
+                        <p>г. Нижний Новгород, ул. Гордеевская, д. 5</p>
+                        <p>Метро: Станция Московская</p>
+                    </div>
+                    <div class="card">
+                        <h3>🕒 Часы работы</h3>
+                        <p>Администрация: Пн-Пт 9:00-18:00</p>
+                        <p>Столовая: 7:00-21:00</p>
+                        <p>КПП: Круглосуточно</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Подвал -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Общежитие колледжа</h3>
+                    <p>Ваш комфортный дом в течение всего обучения</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <p><a href="#about" style="color: white;">О нас</a></p>
+                    <p><a href="#rules" style="color: white;">Правила</a></p>
+                    <p><a href="#contacts" style="color: white;">Контакты</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Экстренные службы</h3>
+                    <p>Пожарная: 101</p>
+                    <p>Полиция: 102</p>
+                    <p>Скорая: 103</p>
+                </div>
+            </div>
+            <div class="mt-2">
+                <p>© 2025 Общежитие колледжа "Нижегородский Губернский Колледж". Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
